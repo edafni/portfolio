@@ -59,3 +59,43 @@ html {
 ::selection {
 	background-color: rgba(14, 165, 233, 0.25);
 }
+
+/* ---------------------------------------------------------------------------
+   Hero portrait — gentle, tasteful animations.
+   - The whole portrait floats up and down.
+   - The colored glow behind it breathes (opacity + scale).
+   - On hover, the photo scales up slightly with a soft elevation.
+   All animations are disabled inside the prefers-reduced-motion block above.
+--------------------------------------------------------------------------- */
+
+@keyframes hero-photo-float {
+	0%, 100% { transform: translateY(0); }
+	50%      { transform: translateY(-10px); }
+}
+
+@keyframes hero-photo-glow-pulse {
+	0%, 100% { opacity: 0.28; transform: scale(1); }
+	50%      { opacity: 0.5;  transform: scale(1.06); }
+}
+
+.hero-photo {
+	animation: hero-photo-float 6s ease-in-out infinite;
+	will-change: transform;
+}
+
+.hero-photo-glow {
+	opacity: 0.3;
+	transform-origin: center;
+	animation: hero-photo-glow-pulse 5s ease-in-out infinite;
+	will-change: opacity, transform;
+}
+
+.hero-photo-img {
+	transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+	            box-shadow 600ms ease;
+}
+
+.hero-photo:hover .hero-photo-img {
+	transform: scale(1.04);
+	box-shadow: 0 25px 50px -12px rgba(14, 165, 233, 0.35);
+}
