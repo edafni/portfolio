@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="description" content="A curated set of SQL Server snippets and patterns by Erez Dafni — earlier BI/technical work." />
+	<meta name="author" content="Erez Dafni" />
+	<meta name="theme-color" content="#0f172a" />
+
+	<title>SQL Snippets & Patterns — Erez Dafni</title>
+
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230ea5e9'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif' font-weight='700' font-size='16' fill='white'%3EED%3C/text%3E%3C/svg%3E" />
+
+	<script>
+		(function () {
+			try {
+				var stored = localStorage.getItem('theme');
+				var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+				if (stored === 'dark' || (!stored && prefersDark)) {
+					document.documentElement.classList.add('dark');
+				}
+			} catch (e) {}
+		})();
+	</script>
+
+	<script src="https://cdn.tailwindcss.com"></script>
+	<script>
+		tailwind.config = {
+			darkMode: 'class',
+			theme: {
+				extend: {
+					fontFamily: { sans: ['Inter','ui-sans-serif','system-ui','-apple-system','Segoe UI','Roboto','sans-serif'] },
+					colors: {
+						accent: { 50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e' },
+					},
+				},
+			},
+		};
+	</script>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+	<link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 font-sans antialiased">
+
+	<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-accent-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-md">Skip to content</a>
+
+	<!-- Navigation -->
+	<header class="fixed top-0 inset-x-0 z-40 backdrop-blur bg-white/70 dark:bg-slate-950/70 border-b border-slate-200/60 dark:border-slate-800/60">
+		<nav class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+			<a href="../index.html" class="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+				<span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-accent-500 text-white text-sm">ED</span>
+				<span class="hidden sm:inline">Erez Dafni</span>
+			</a>
+
+			<ul class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+				<li><a class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors" href="../index.html#about">About</a></li>
+				<li><a class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors" href="../index.html#experience">Experience</a></li>
+				<li><a class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors" href="../index.html#skills">Skills</a></li>
+				<li><a class="text-accent-700 dark:text-accent-300" href="../index.html#projects">Projects</a></li>
+				<li><a class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors" href="../index.html#contact">Contact</a></li>
+			</ul>
+
+			<button id="themeToggle" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+				<svg class="hidden dark:block w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+				<svg class="block dark:hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+			</button>
+		</nav>
+	</header>
+
+	<main id="main" class="pt-24">
+
+		<!-- Header -->
+		<section class="py-12 sm:py-16">
+			<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+				<a href="../index.html#projects" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">
+					<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+					Back to projects
+				</a>
+
+				<div class="mt-6 reveal">
+					<div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent-700 dark:text-accent-300">
+						<span>Earlier work</span><span class="text-slate-300 dark:text-slate-600">•</span><span>SQL</span><span class="text-slate-300 dark:text-slate-600">•</span><span>BI</span>
+					</div>
+					<h1 class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">SQL Snippets & Patterns</h1>
+					<p class="mt-4 text-lg text-slate-600 dark:text-slate-300 max-w-3xl">
+						A curated collection of SQL Server queries I built over the years to streamline data analysis tasks —
+						from cross-database value searches to job metadata, foreign-key relationships, and table sizing.
+						Each snippet is linked to the full script on GitHub.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Snippets -->
+		<section class="pb-20">
+			<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-8">
+
+				<!-- Find a specific value -->
+				<article class="reveal rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+					<div class="md:grid md:grid-cols-5">
+						<div class="md:col-span-2 bg-slate-100 dark:bg-slate-800">
+							<a href="https://github.com/edafni/SQL-folder/blob/main/Search%20value%20in%20the%20all%20DB.sql" target="_blank" rel="noopener" class="block">
+								<img src="../assets/images/FindValue.jpg" alt="Screenshot of the Search-Value-in-DB SQL script" class="w-full h-full object-cover" loading="lazy" />
+							</a>
+						</div>
+						<div class="md:col-span-3 p-6 sm:p-8">
+							<h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Find a specific value across an entire database</h2>
+							<p class="mt-3 text-slate-600 dark:text-slate-300">
+								Searches every column of every table for a specific value — useful when you don't know which column holds it.
+							</p>
+							<p class="mt-3 text-slate-600 dark:text-slate-300">
+								<span class="font-semibold text-slate-900 dark:text-white">When to use it:</span> exploratory investigations across an unknown schema. If you do know the column, the lighter <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs">sp_MSforeachtable</code> approach is preferable.
+							</p>
+							<p class="mt-3 text-sm rounded-md bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-800 dark:text-rose-300 px-3 py-2">
+								Resource-intensive — do not run in production.
+							</p>
+							<div class="mt-5">
+								<a href="https://github.com/edafni/SQL-folder/blob/main/Search%20value%20in%20the%20all%20DB.sql" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg bg-accent-600 hover:bg-accent-700 text-white font-semibold px-4 py-2 text-sm transition-colors">
+									View script on GitHub
+									<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+								</a>
+							</div>
+						</div>
+					</div>
+				</article>
+
+				<!-- List of Jobs for Database -->
+				<article class="reveal rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+					<div class="md:grid md:grid-cols-5">
+						<div class="md:col-span-2 bg-slate-100 dark:bg-slate-800">
+							<a href="https://github.com/edafni/SQL-folder/blob/main/List%20of%20Jobs%20for%20Database.sql" target="_blank" rel="noopener" class="block">
+								<img src="../assets/images/DataBase1.jpg" alt="Screenshot of the List-of-Jobs SQL script" class="w-full h-full object-cover" loading="lazy" />
+							</a>
+						</div>
+						<div class="md:col-span-3 p-6 sm:p-8">
+							<h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">List of Jobs for a Database</h2>
+							<p class="mt-3 text-slate-600 dark:text-slate-300">
+								Extracts metadata for all SQL Server Agent jobs — active and inactive — including whether the corresponding database still exists.
+							</p>
+							<p class="mt-3 text-slate-600 dark:text-slate-300">
+								<span class="font-semibold text-slate-900 dark:text-white">When to use it:</span> auditing scheduled jobs, investigating broken references, or building a dashboard of job health.
+							</p>
+							<div class="mt-5">
+								<a href="https://github.com/edafni/SQL-folder/blob/main/List%20of%20Jobs%20for%20Database.sql" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg bg-accent-600 hover:bg-accent-700 text-white font-semibold px-4 py-2 text-sm transition-colors">
+									View script on GitHub
+									<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+								</a>
+							</div>
+						</div>
+					</div>
+				</article>
+
+				<!-- Relationships between tables -->
+				<article class="reveal rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+					<div class="md:grid md:grid-cols-5">
+						<div class="md:col-span-2 bg-slate-100 dark:bg-slate-800">
+							<a href="https://github.com/edafni/SQL-folder/blob/main/relationships%20between%20tables.sql" target="_blank" rel="noopener" class="block">
+								<img src="../assets/images/Relationships2.jpg" alt="Screenshot of the relationships-between-tables SQL script" class="w-full h-full object-cover" loading="lazy" />
+							</a>
+						</div>
+						<div class="md:col-span-3 p-6 sm:p-8">
+							<h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Relationships between tables (foreign keys)</h2>
+							<p class="mt-3 text-slate-600 dark:text-slate-300">
+								Maps every foreign-key constraint — child table, parent table, FK columns, and column order — to give a clear picture of dependencies.
+							</p>
+							<p class="mt-3 text-slate-600 dark:text-slate-300">
+								<span class="font-semibold text-slate-900 dark:text-white">When to use it:</span> onboarding into an unfamiliar schema, planning a refactor, or building an ER diagram.
+							</p>
+							<div class="mt-5">
+								<a href="https://github.com/edafni/SQL-folder/blob/main/relationships%20between%20tables.sql" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg bg-accent-600 hover:bg-accent-700 text-white font-semibold px-4 py-2 text-sm transition-colors">
+									View script on GitHub
+									<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+								</a>
+							</div>
+						</div>
+					</div>
+				</article>
+
+				<!-- Row count & size of all tables -->
+				<article class="reveal rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+					<div class="md:grid md:grid-cols-5">
+						<div class="md:col-span-2 bg-slate-100 dark:bg-slate-800">
+							<a href="https://github.com/edafni/SQL-folder/blob/main/Retrieve%20the%20row%20count%20and%20size%20of%20all%20tables%20in%20the%20database.sql" target="_blank" rel="noopener" class="block">
+								<img src="../assets/images/difSize.jpg" alt="Screenshot of the row-count-and-size SQL script" class="w-full h-full object-cover" loading="lazy" />
+							</a>
+						</div>
+						<div class="md:col-span-3 p-6 sm:p-8">
+							<h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Row count & size of every table</h2>
+							<p class="mt-3 text-slate-600 dark:text-slate-300">
+								Reports row counts and physical size for all tables — a quick lens on storage and data distribution.
+							</p>
+							<p class="mt-3 text-slate-600 dark:text-slate-300">
+								<span class="font-semibold text-slate-900 dark:text-white">When to use it:</span> monitoring database growth, identifying tables that need archival or partitioning, or sanity-checking ETL output volumes.
+							</p>
+							<div class="mt-5">
+								<a href="https://github.com/edafni/SQL-folder/blob/main/Retrieve%20the%20row%20count%20and%20size%20of%20all%20tables%20in%20the%20database.sql" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg bg-accent-600 hover:bg-accent-700 text-white font-semibold px-4 py-2 text-sm transition-colors">
+									View script on GitHub
+									<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+								</a>
+							</div>
+						</div>
+					</div>
+				</article>
+
+				<!-- Comma-separated column list -->
+				<article class="reveal rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+					<div class="md:grid md:grid-cols-5">
+						<div class="md:col-span-2 bg-slate-100 dark:bg-slate-800">
+							<a href="https://github.com/edafni/SQL-folder/blob/main/Get%20Comma%20Separated%20List%20of%20all%20columns%20in%20table.SQL" target="_blank" rel="noopener" class="block">
+								<img src="../assets/images/chain.jpg" alt="Screenshot of the comma-separated-column-list SQL script" class="w-full h-full object-cover" loading="lazy" />
+							</a>
+						</div>
+						<div class="md:col-span-3 p-6 sm:p-8">
+							<h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Comma-separated list of column names</h2>
+							<p class="mt-3 text-slate-600 dark:text-slate-300">
+								Concatenates all column names of a table into a single comma-separated string — perfect when you need to hand-write a tailored <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs">SELECT</code> on a wide table.
+							</p>
+							<p class="mt-3 text-slate-600 dark:text-slate-300">
+								<span class="font-semibold text-slate-900 dark:text-white">When to use it:</span> drafting <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs">INSERT</code>/<code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-xs">SELECT</code> statements for tables with many columns, or generating templates programmatically.
+							</p>
+							<div class="mt-5">
+								<a href="https://github.com/edafni/SQL-folder/blob/main/Get%20Comma%20Separated%20List%20of%20all%20columns%20in%20table.SQL" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg bg-accent-600 hover:bg-accent-700 text-white font-semibold px-4 py-2 text-sm transition-colors">
+									View script on GitHub
+									<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+								</a>
+							</div>
+						</div>
+					</div>
+				</article>
+
+			</div>
+		</section>
+
+		<!-- CTA back to projects -->
+		<section class="pb-20">
+			<div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 reveal">
+				<div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center">
+					<h3 class="text-xl font-bold text-slate-900 dark:text-white">Want to see other work?</h3>
+					<p class="mt-2 text-slate-600 dark:text-slate-300">Check out the Tableau project, or head back to the main portfolio.</p>
+					<div class="mt-5 flex flex-wrap justify-center gap-3">
+						<a href="tableau.html" class="inline-flex items-center gap-2 rounded-lg bg-accent-600 hover:bg-accent-700 text-white font-semibold px-4 py-2 text-sm transition-colors">View Tableau project</a>
+						<a href="../index.html" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold px-4 py-2 text-sm transition-colors">Back to home</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<footer class="border-t border-slate-200 dark:border-slate-800 py-10">
+		<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500 dark:text-slate-400">
+			<p>© <span id="year"></span> Erez Dafni.</p>
+			<a href="#" class="inline-flex items-center gap-1 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">
+				Back to top
+				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+			</a>
+		</div>
+	</footer>
+
+	<script src="../assets/js/main.js"></script>
+</body>
+</html>

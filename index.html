@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="description" content="Erez Dafni — Product Analyst with a strong technical background in data and BI. Experimentation, KPI design, and AI-enabled product analytics." />
+	<meta name="author" content="Erez Dafni" />
+	<meta name="theme-color" content="#0f172a" />
+
+	<title>Erez Dafni — Product Analyst</title>
+
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230ea5e9'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif' font-weight='700' font-size='16' fill='white'%3EED%3C/text%3E%3C/svg%3E" />
+
+	<script>
+		// Apply persisted theme before paint to prevent flash
+		(function () {
+			try {
+				var stored = localStorage.getItem('theme');
+				var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+				if (stored === 'dark' || (!stored && prefersDark)) {
+					document.documentElement.classList.add('dark');
+				}
+			} catch (e) {}
+		})();
+	</script>
+
+	<script src="https://cdn.tailwindcss.com"></script>
+	<script>
+		tailwind.config = {
+			darkMode: 'class',
+			theme: {
+				extend: {
+					fontFamily: {
+						sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+					},
+					colors: {
+						accent: {
+							50:  '#f0f9ff',
+							100: '#e0f2fe',
+							200: '#bae6fd',
+							300: '#7dd3fc',
+							400: '#38bdf8',
+							500: '#0ea5e9',
+							600: '#0284c7',
+							700: '#0369a1',
+							800: '#075985',
+							900: '#0c4a6e',
+						},
+					},
+				},
+			},
+		};
+	</script>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+	<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 font-sans antialiased">
+
+	<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-accent-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-md">Skip to content</a>
+
+	<!-- Navigation -->
+	<header class="fixed top-0 inset-x-0 z-40 backdrop-blur bg-white/70 dark:bg-slate-950/70 border-b border-slate-200/60 dark:border-slate-800/60">
+		<nav class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+			<a href="#top" class="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+				<span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-accent-500 text-white text-sm">ED</span>
+				<span class="hidden sm:inline">Erez Dafni</span>
+			</a>
+
+			<ul class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+				<li><a class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors" href="#about">About</a></li>
+				<li><a class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors" href="#experience">Experience</a></li>
+				<li><a class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors" href="#skills">Skills</a></li>
+				<li><a class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors" href="#projects">Projects</a></li>
+				<li><a class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors" href="#education">Education</a></li>
+				<li><a class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors" href="#contact">Contact</a></li>
+			</ul>
+
+			<div class="flex items-center gap-2">
+				<button id="themeToggle" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+					<svg class="hidden dark:block w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+					<svg class="block dark:hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+				</button>
+
+				<button id="mobileNavToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+					<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+				</button>
+			</div>
+		</nav>
+
+		<div id="mobileNav" class="md:hidden hidden border-t border-slate-200/60 dark:border-slate-800/60 bg-white/95 dark:bg-slate-950/95">
+			<ul class="px-4 py-3 space-y-1 text-sm font-medium text-slate-700 dark:text-slate-200">
+				<li><a class="block px-3 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800" href="#about">About</a></li>
+				<li><a class="block px-3 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800" href="#experience">Experience</a></li>
+				<li><a class="block px-3 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800" href="#skills">Skills</a></li>
+				<li><a class="block px-3 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800" href="#projects">Projects</a></li>
+				<li><a class="block px-3 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800" href="#education">Education</a></li>
+				<li><a class="block px-3 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800" href="#contact">Contact</a></li>
+			</ul>
+		</div>
+	</header>
+
+	<main id="main">
+
+		<!-- Hero -->
+		<section id="top" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden">
+			<div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+				<div class="absolute -top-32 -right-24 h-96 w-96 rounded-full bg-accent-200/50 dark:bg-accent-900/30 blur-3xl"></div>
+				<div class="absolute top-40 -left-24 h-96 w-96 rounded-full bg-indigo-200/40 dark:bg-indigo-900/20 blur-3xl"></div>
+			</div>
+
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid md:grid-cols-5 gap-10 items-center">
+				<div class="md:col-span-3 reveal">
+					<span class="inline-flex items-center gap-2 rounded-full border border-accent-200 dark:border-accent-800 bg-accent-50 dark:bg-accent-900/30 px-3 py-1 text-xs font-semibold text-accent-700 dark:text-accent-300">
+						<span class="h-1.5 w-1.5 rounded-full bg-accent-500 animate-pulse"></span>
+						Open to new opportunities
+					</span>
+
+					<h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+						Hi, I'm Erez —
+						<span class="block text-accent-600 dark:text-accent-400">Product Analyst.</span>
+					</h1>
+
+					<p class="mt-6 text-lg text-slate-600 dark:text-slate-300 max-w-2xl">
+						I help product and engineering teams turn complex data into clear, actionable insights.
+						Strong technical background in SQL, BI, and AI-enabled product analytics — with hands-on experience
+						across B2C, B2B, and platform products.
+					</p>
+
+					<div class="mt-8 flex flex-wrap items-center gap-3">
+						<a href="assets/cv/Erez-Dafni-CV-2026.pdf" download class="inline-flex items-center gap-2 rounded-lg bg-accent-600 hover:bg-accent-700 text-white font-semibold px-5 py-3 shadow-sm transition-colors">
+							<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+							Download CV
+						</a>
+						<a href="#contact" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold px-5 py-3 transition-colors">
+							Get in touch
+						</a>
+
+						<div class="flex items-center gap-1 ml-1">
+							<a href="https://www.linkedin.com/in/erezdafni/" target="_blank" rel="noopener" aria-label="LinkedIn" class="inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-600 dark:text-slate-300 hover:text-accent-600 dark:hover:text-accent-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+								<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+							</a>
+							<a href="https://github.com/edafni" target="_blank" rel="noopener" aria-label="GitHub" class="inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-600 dark:text-slate-300 hover:text-accent-600 dark:hover:text-accent-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+								<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56 4.56-1.52 7.85-5.83 7.85-10.91C23.5 5.73 18.27.5 12 .5z"/></svg>
+							</a>
+							<a href="mailto:erezdafni@gmail.com" aria-label="Email" class="inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-600 dark:text-slate-300 hover:text-accent-600 dark:hover:text-accent-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+								<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+							</a>
+						</div>
+					</div>
+
+					<dl class="mt-10 grid grid-cols-3 gap-4 max-w-md">
+						<div>
+							<dt class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Experience</dt>
+							<dd class="mt-1 text-2xl font-bold text-slate-900 dark:text-white">11+ yrs</dd>
+						</div>
+						<div>
+							<dt class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Current</dt>
+							<dd class="mt-1 text-2xl font-bold text-slate-900 dark:text-white">Remitly</dd>
+						</div>
+						<div>
+							<dt class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Based in</dt>
+							<dd class="mt-1 text-2xl font-bold text-slate-900 dark:text-white">Tel Aviv</dd>
+						</div>
+					</dl>
+				</div>
+
+				<div class="md:col-span-2 reveal">
+					<div class="relative mx-auto w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80">
+						<div aria-hidden="true" class="absolute inset-0 rounded-full bg-gradient-to-br from-accent-400 to-indigo-500 blur-2xl opacity-30"></div>
+						<div class="relative w-full h-full rounded-full overflow-hidden ring-4 ring-white dark:ring-slate-900 shadow-xl bg-slate-200 dark:bg-slate-800">
+							<img src="assets/images/erez.png" alt="Portrait of Erez Dafni" class="w-full h-full object-cover" loading="eager" />
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- About -->
+		<section id="about" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
+			<div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 reveal">
+				<p class="text-sm font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">About</p>
+				<h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">A data-driven Product Analyst, AI-native by practice.</h2>
+				<div class="mt-6 space-y-4 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+					<p>
+						I'm a Product Analyst with a strong technical background in data and BI, working in
+						AI-enabled product environments. I partner closely with product and engineering teams to
+						define the metrics, build the analytics foundations, and run the experiments that guide
+						product decisions.
+					</p>
+					<p>
+						I learn fast, adapt quickly to new domains, and enjoy turning complex data into clear,
+						actionable insights. My experience spans B2C, B2B, and platform products — from a
+						consumer digital wallet at <span class="font-semibold text-slate-900 dark:text-white">Remitly</span>
+						to enterprise dashboards at <span class="font-semibold text-slate-900 dark:text-white">Mobideo</span>
+						and finance automation at <span class="font-semibold text-slate-900 dark:text-white">Pelephone</span>.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Experience -->
+		<section id="experience" class="py-20">
+			<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+				<div class="reveal">
+					<p class="text-sm font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">Experience</p>
+					<h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">11+ years across analytics, BI, and automation</h2>
+					<p class="mt-4 text-slate-600 dark:text-slate-300 max-w-2xl">A focused journey from support and automation engineering into BI development, and now product analytics in an AI-native team.</p>
+				</div>
+
+				<ol class="mt-12 relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 space-y-12">
+
+					<!-- Remitly -->
+					<li class="reveal pl-8 relative">
+						<span class="absolute -left-[11px] top-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-accent-500 ring-4 ring-white dark:ring-slate-950"></span>
+						<div class="flex flex-wrap items-baseline justify-between gap-2">
+							<h3 class="text-xl font-semibold text-slate-900 dark:text-white">Product Analyst — Remitly <span class="text-slate-500 dark:text-slate-400 font-normal">(formerly Rewire)</span></h3>
+							<span class="text-sm font-medium text-accent-700 dark:text-accent-300">Jan 2024 – Present</span>
+						</div>
+
+						<div class="mt-5 grid md:grid-cols-2 gap-5">
+							<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+								<h4 class="text-sm font-semibold text-accent-700 dark:text-accent-300 uppercase tracking-wider">Digital Wallet — Money In/Out</h4>
+								<ul class="mt-3 space-y-2 text-slate-600 dark:text-slate-300 text-sm leading-relaxed list-disc list-outside ml-4">
+									<li>Led analytics for the launch of Remitly's new digital wallet, enabling peer-to-peer and shared payments.</li>
+									<li>Defined the end-to-end analytics strategy: event taxonomy, tracking architecture (silver layer), and success metrics.</li>
+									<li>Partnered with PMs and engineers to translate business needs into experimentation frameworks and KPIs, leveraging AI-assisted analysis to accelerate product decisions.</li>
+									<li>Designed and analyzed experiments combining statistical methods with AI-assisted exploratory analysis to identify drivers of conversion and engagement.</li>
+									<li>Used LLM tools (e.g. ChatGPT) to speed up SQL development, hypothesis generation, experiment readouts, and stakeholder docs.</li>
+								</ul>
+							</div>
+							<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
+								<h4 class="text-sm font-semibold text-accent-700 dark:text-accent-300 uppercase tracking-wider">Platform Analytics — Banking & Infra</h4>
+								<ul class="mt-3 space-y-2 text-slate-600 dark:text-slate-300 text-sm leading-relaxed list-disc list-outside ml-4">
+									<li>Took ownership of analytics for the banking and infrastructure platform — accurate tracking, data modeling, and observability across complex backend systems.</li>
+									<li>Developed a holistic tracking framework unifying data between product layers (wallet, payments, compliance) for a consistent product understanding.</li>
+									<li>Drove strategic discussions on event instrumentation and data design, strengthening the foundation for automation and advanced analytics.</li>
+									<li>Worked cross-functionally with Data Engineers and PMs to ensure analytics assets were reliable, AI-ready, and trusted for decision-making.</li>
+									<li>Used Cursor and Augment daily inside IntelliJ/DataGrip to explore pipelines, understand schemas, and optimize complex SQL — accelerating root-cause analysis and dev velocity.</li>
+								</ul>
+							</div>
+						</div>
+					</li>
+
+					<!-- Mobideo -->
+					<li class="reveal pl-8 relative">
+						<span class="absolute -left-[11px] top-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
+						<div class="flex flex-wrap items-baseline justify-between gap-2">
+							<h3 class="text-xl font-semibold text-slate-900 dark:text-white">BI Developer & Data Analyst — Mobideo</h3>
+							<span class="text-sm font-medium text-slate-500 dark:text-slate-400">2020 – 2023</span>
+						</div>
+						<ul class="mt-4 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed list-disc list-outside ml-5">
+							<li>Owned analytics delivery for enterprise customers — designed and maintained dashboards tracking product usage, operational performance, and customer adoption.</li>
+							<li>Wrote complex SQL to extract, transform, and validate data from the data warehouse.</li>
+							<li>Turned business needs into analytical KPIs and reports, improving visibility into system usage and adoption.</li>
+							<li>Worked with Product and Engineering to analyze platform behavior and identify data-driven improvements.</li>
+							<li>Built data validation and reconciliation processes to ensure accuracy and trust in analytics outputs.</li>
+							<li>Supported enterprise customers during onboarding and post-launch by defining analytics setups, usage metrics, and reporting best practices.</li>
+						</ul>
+					</li>
+
+					<!-- Pelephone -->
+					<li class="reveal pl-8 relative">
+						<span class="absolute -left-[11px] top-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
+						<div class="flex flex-wrap items-baseline justify-between gap-2">
+							<h3 class="text-xl font-semibold text-slate-900 dark:text-white">Automation Engineer & Operations Analyst — Pelephone <span class="text-slate-500 dark:text-slate-400 font-normal">(Finance dept.)</span></h3>
+							<span class="text-sm font-medium text-slate-500 dark:text-slate-400">2016 – 2020</span>
+						</div>
+						<ul class="mt-4 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed list-disc list-outside ml-5">
+							<li>Built data automation pipelines (Python, Shell, PL/SQL) to optimize financial processes and operational analytics.</li>
+							<li>Developed monitoring and control mechanisms to improve data quality, reliability, and process efficiency across finance workflows.</li>
+							<li>Translated business requirements from finance and operations stakeholders into scalable, reliable data flows.</li>
+						</ul>
+					</li>
+
+					<!-- Hot Mobile -->
+					<li class="reveal pl-8 relative">
+						<span class="absolute -left-[11px] top-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-300 dark:bg-slate-700 ring-4 ring-white dark:ring-slate-950"></span>
+						<div class="flex flex-wrap items-baseline justify-between gap-2">
+							<h3 class="text-lg font-semibold text-slate-900 dark:text-white">Support and Automation Engineer — Hot Mobile</h3>
+							<span class="text-sm font-medium text-slate-500 dark:text-slate-400">2013 – 2016</span>
+						</div>
+					</li>
+
+					<!-- Comverse -->
+					<li class="reveal pl-8 relative">
+						<span class="absolute -left-[11px] top-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-300 dark:bg-slate-700 ring-4 ring-white dark:ring-slate-950"></span>
+						<div class="flex flex-wrap items-baseline justify-between gap-2">
+							<h3 class="text-lg font-semibold text-slate-900 dark:text-white">3rd Tier Support Specialist — Comverse Israel <span class="text-slate-500 dark:text-slate-400 font-normal">(Hot Mobile Project)</span></h3>
+							<span class="text-sm font-medium text-slate-500 dark:text-slate-400">2012 – 2013</span>
+						</div>
+					</li>
+
+				</ol>
+			</div>
+		</section>
+
+		<!-- Skills -->
+		<section id="skills" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<div class="reveal">
+					<p class="text-sm font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">Skills</p>
+					<h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Tools and techniques I work with</h2>
+				</div>
+
+				<div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+					<div class="reveal rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6">
+						<div class="flex items-center gap-3">
+							<span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300">
+								<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+							</span>
+							<h3 class="font-semibold text-slate-900 dark:text-white">Analytics & Data</h3>
+						</div>
+						<ul class="mt-4 flex flex-wrap gap-2">
+							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">SQL</li>
+							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Python</li>
+							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Product Analytics</li>
+							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Experimentation</li>
+							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">KPI & Metrics Design</li>
+						</ul>
+					</div>
+
+					<div class="reveal rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6">
+						<div class="flex items-center gap-3">
+							<span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300">
+								<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+							</span>
+							<h3 class="font-semibold text-slate-900 dark:text-white">Tools</h3>
+						</div>
+						<ul class="mt-4 flex flex-wrap gap-2">
+							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Amplitude</li>
+							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Looker</li>
+							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Tableau</li>
+							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">DataGrip</li>
+							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">IntelliJ IDEA</li>
+						</ul>
+					</div>
+
+					<div class="reveal rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6">
+						<div class="flex items-center gap-3">
+							<span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300">
+								<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l1.9 4.6L19 8l-3.7 3.2L16.4 17 12 14.3 7.6 17l1.1-5.8L5 8l5.1-1.4L12 2z"/></svg>
+							</span>
+							<h3 class="font-semibold text-slate-900 dark:text-white">AI Tools</h3>
+						</div>
+						<ul class="mt-4 flex flex-wrap gap-2">
+							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">ChatGPT</li>
+							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Augment</li>
+							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Cursor</li>
+						</ul>
+					</div>
+
+					<div class="reveal rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6">
+						<div class="flex items-center gap-3">
+							<span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300">
+								<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+							</span>
+							<h3 class="font-semibold text-slate-900 dark:text-white">Languages</h3>
+						</div>
+						<ul class="mt-4 flex flex-wrap gap-2">
+							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">English — Fluent</li>
+							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Hebrew — Native</li>
+						</ul>
+					</div>
+
+				</div>
+			</div>
+		</section>
+
+		<!-- Projects -->
+		<section id="projects" class="py-20">
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<div class="reveal flex items-end justify-between flex-wrap gap-4">
+					<div>
+						<p class="text-sm font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">Projects</p>
+						<h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Earlier technical work</h2>
+						<p class="mt-3 text-slate-600 dark:text-slate-300 max-w-2xl">A snapshot of past hands-on BI and SQL work — kept here as proof of the technical foundation behind today's product analytics work.</p>
+					</div>
+				</div>
+
+				<div class="mt-10 grid md:grid-cols-2 gap-6">
+					<a href="projects/sql.html" class="reveal group block rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all">
+						<div class="aspect-[16/9] bg-slate-100 dark:bg-slate-800 overflow-hidden">
+							<img src="assets/images/FindValue.jpg" alt="Screenshot of a SQL query for searching values across a database" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+						</div>
+						<div class="p-6">
+							<div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent-700 dark:text-accent-300">
+								<span>SQL</span><span class="text-slate-300 dark:text-slate-600">•</span><span>BI</span>
+							</div>
+							<h3 class="mt-2 text-xl font-semibold text-slate-900 dark:text-white group-hover:text-accent-600 dark:group-hover:text-accent-400 transition-colors">SQL Snippets & Patterns</h3>
+							<p class="mt-2 text-slate-600 dark:text-slate-300">A curated collection of practical SQL Server queries — finding values across a DB, surfacing job metadata, mapping foreign-key relationships, table sizing, and more.</p>
+							<span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent-700 dark:text-accent-300">
+								View project
+								<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+							</span>
+						</div>
+					</a>
+
+					<a href="projects/tableau.html" class="reveal group block rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all">
+						<div class="aspect-[16/9] bg-slate-100 dark:bg-slate-800 overflow-hidden">
+							<img src="assets/images/tableau3.png" alt="Tableau dashboard preview analyzing international football match data" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+						</div>
+						<div class="p-6">
+							<div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent-700 dark:text-accent-300">
+								<span>Tableau</span><span class="text-slate-300 dark:text-slate-600">•</span><span>Dashboards</span>
+							</div>
+							<h3 class="mt-2 text-xl font-semibold text-slate-900 dark:text-white group-hover:text-accent-600 dark:group-hover:text-accent-400 transition-colors">Tableau Football Analytics</h3>
+							<p class="mt-2 text-slate-600 dark:text-slate-300">Interactive dashboards built from 44k+ international football matches (1872–2023), exploring scoring leaders, country performance, and per-minute goal patterns.</p>
+							<span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent-700 dark:text-accent-300">
+								View project
+								<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+							</span>
+						</div>
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Education -->
+		<section id="education" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
+			<div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 reveal">
+				<p class="text-sm font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">Education</p>
+				<h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Education</h2>
+
+				<div class="mt-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6 flex items-start gap-5">
+					<span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300 shrink-0">
+						<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+					</span>
+					<div>
+						<h3 class="text-lg font-semibold text-slate-900 dark:text-white">B.Sc. Industrial Engineering and Management</h3>
+						<p class="mt-1 text-slate-600 dark:text-slate-300">The Open University</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Contact -->
+		<section id="contact" class="py-20">
+			<div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+				<div class="reveal text-center">
+					<p class="text-sm font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">Contact</p>
+					<h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Let's talk.</h2>
+					<p class="mt-4 text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+						Open to product analyst roles, contract work, and interesting conversations on AI-enabled product analytics.
+					</p>
+				</div>
+
+				<div class="reveal mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+					<a href="mailto:erezdafni@gmail.com" class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-accent-400 dark:hover:border-accent-500 transition-colors">
+						<span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300">
+							<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+						</span>
+						<h3 class="mt-3 text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Email</h3>
+						<p class="mt-1 text-slate-900 dark:text-white font-medium break-all group-hover:text-accent-600 dark:group-hover:text-accent-400">erezdafni@gmail.com</p>
+					</a>
+
+					<a href="tel:+972524774567" class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-accent-400 dark:hover:border-accent-500 transition-colors">
+						<span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300">
+							<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+						</span>
+						<h3 class="mt-3 text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Phone</h3>
+						<p class="mt-1 text-slate-900 dark:text-white font-medium group-hover:text-accent-600 dark:group-hover:text-accent-400">+972-52-477-4567</p>
+					</a>
+
+					<a href="https://www.linkedin.com/in/erezdafni/" target="_blank" rel="noopener" class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-accent-400 dark:hover:border-accent-500 transition-colors">
+						<span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300">
+							<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+						</span>
+						<h3 class="mt-3 text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">LinkedIn</h3>
+						<p class="mt-1 text-slate-900 dark:text-white font-medium group-hover:text-accent-600 dark:group-hover:text-accent-400">/in/erezdafni</p>
+					</a>
+
+					<a href="https://github.com/edafni" target="_blank" rel="noopener" class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-accent-400 dark:hover:border-accent-500 transition-colors">
+						<span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300">
+							<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56 4.56-1.52 7.85-5.83 7.85-10.91C23.5 5.73 18.27.5 12 .5z"/></svg>
+						</span>
+						<h3 class="mt-3 text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">GitHub</h3>
+						<p class="mt-1 text-slate-900 dark:text-white font-medium group-hover:text-accent-600 dark:group-hover:text-accent-400">@edafni</p>
+					</a>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<footer class="border-t border-slate-200 dark:border-slate-800 py-10">
+		<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500 dark:text-slate-400">
+			<p>© <span id="year"></span> Erez Dafni. Built with care in Tel Aviv.</p>
+			<a href="#top" class="inline-flex items-center gap-1 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">
+				Back to top
+				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+			</a>
+		</div>
+	</footer>
+
+	<script src="assets/js/main.js"></script>
+</body>
+</html>

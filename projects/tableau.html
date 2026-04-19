@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="description" content="Tableau football analytics dashboard by Erez Dafni — 44k+ international football matches from 1872 to 2023." />
+	<meta name="author" content="Erez Dafni" />
+	<meta name="theme-color" content="#0f172a" />
+
+	<title>Tableau Football Analytics — Erez Dafni</title>
+
+	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230ea5e9'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif' font-weight='700' font-size='16' fill='white'%3EED%3C/text%3E%3C/svg%3E" />
+
+	<script>
+		(function () {
+			try {
+				var stored = localStorage.getItem('theme');
+				var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+				if (stored === 'dark' || (!stored && prefersDark)) {
+					document.documentElement.classList.add('dark');
+				}
+			} catch (e) {}
+		})();
+	</script>
+
+	<script src="https://cdn.tailwindcss.com"></script>
+	<script>
+		tailwind.config = {
+			darkMode: 'class',
+			theme: {
+				extend: {
+					fontFamily: { sans: ['Inter','ui-sans-serif','system-ui','-apple-system','Segoe UI','Roboto','sans-serif'] },
+					colors: {
+						accent: { 50:'#f0f9ff',100:'#e0f2fe',200:'#bae6fd',300:'#7dd3fc',400:'#38bdf8',500:'#0ea5e9',600:'#0284c7',700:'#0369a1',800:'#075985',900:'#0c4a6e' },
+					},
+				},
+			},
+		};
+	</script>
+
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+	<link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 font-sans antialiased">
+
+	<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-accent-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-md">Skip to content</a>
+
+	<!-- Navigation -->
+	<header class="fixed top-0 inset-x-0 z-40 backdrop-blur bg-white/70 dark:bg-slate-950/70 border-b border-slate-200/60 dark:border-slate-800/60">
+		<nav class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+			<a href="../index.html" class="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+				<span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-accent-500 text-white text-sm">ED</span>
+				<span class="hidden sm:inline">Erez Dafni</span>
+			</a>
+
+			<ul class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+				<li><a class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors" href="../index.html#about">About</a></li>
+				<li><a class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors" href="../index.html#experience">Experience</a></li>
+				<li><a class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors" href="../index.html#skills">Skills</a></li>
+				<li><a class="text-accent-700 dark:text-accent-300" href="../index.html#projects">Projects</a></li>
+				<li><a class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors" href="../index.html#contact">Contact</a></li>
+			</ul>
+
+			<button id="themeToggle" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+				<svg class="hidden dark:block w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+				<svg class="block dark:hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+			</button>
+		</nav>
+	</header>
+
+	<main id="main" class="pt-24">
+
+		<!-- Header -->
+		<section class="py-12 sm:py-16">
+			<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+				<a href="../index.html#projects" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-400 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">
+					<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+					Back to projects
+				</a>
+
+				<div class="mt-6 reveal">
+					<div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent-700 dark:text-accent-300">
+						<span>Earlier work</span><span class="text-slate-300 dark:text-slate-600">•</span><span>Tableau</span><span class="text-slate-300 dark:text-slate-600">•</span><span>Dashboards</span>
+					</div>
+					<h1 class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">Tableau — Football Analytics</h1>
+					<p class="mt-4 text-lg text-slate-600 dark:text-slate-300 max-w-3xl">
+						Interactive Tableau dashboards transforming raw match data into clear answers about scoring, players, and country performance.
+					</p>
+				</div>
+
+				<dl class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl reveal">
+					<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+						<dt class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Matches</dt>
+						<dd class="mt-1 text-xl font-bold text-slate-900 dark:text-white">44,341</dd>
+					</div>
+					<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+						<dt class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Span</dt>
+						<dd class="mt-1 text-xl font-bold text-slate-900 dark:text-white">1872 – 2023</dd>
+					</div>
+					<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+						<dt class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Tool</dt>
+						<dd class="mt-1 text-xl font-bold text-slate-900 dark:text-white">Tableau</dd>
+					</div>
+					<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4">
+						<dt class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Source</dt>
+						<dd class="mt-1 text-xl font-bold text-slate-900 dark:text-white">
+							<a href="https://github.com/edafni/Dataset-files" target="_blank" rel="noopener" class="text-accent-600 dark:text-accent-400 hover:underline">GitHub</a>
+						</dd>
+					</div>
+				</dl>
+			</div>
+		</section>
+
+		<!-- About the project -->
+		<section class="pb-12">
+			<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 reveal">
+				<div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+					<a href="https://github.com/edafni/Dataset-files" target="_blank" rel="noopener" class="block bg-slate-100 dark:bg-slate-800">
+						<img src="../assets/images/tableau3.png" alt="Tableau dashboard preview — football analytics" class="w-full max-h-96 object-cover" loading="lazy" />
+					</a>
+					<div class="p-6 sm:p-8">
+						<h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">About the project</h2>
+						<p class="mt-3 text-slate-600 dark:text-slate-300">
+							This project transforms raw football data into insights through Tableau visualizations.
+							The aim is to answer real questions and analyze patterns using simple, interactive dashboards.
+						</p>
+
+						<h3 class="mt-6 text-base font-semibold text-slate-900 dark:text-white">About the data</h3>
+						<p class="mt-2 text-slate-600 dark:text-slate-300">
+							The dataset includes <span class="font-semibold text-slate-900 dark:text-white">44,341 international football matches</span> —
+							from the very first official match in <span class="font-semibold">1872</span> through <span class="font-semibold">2023</span>.
+							Matches range from FIFA World Cup and FIFI Wild Cup to regular friendlies, strictly men's full internationals.
+							The data excludes Olympic Games and matches involving B-teams, U-23, or league select teams.
+						</p>
+
+						<div class="mt-5">
+							<a href="https://github.com/edafni/Dataset-files" target="_blank" rel="noopener" class="inline-flex items-center gap-2 rounded-lg bg-accent-600 hover:bg-accent-700 text-white font-semibold px-4 py-2 text-sm transition-colors">
+								View dataset on GitHub
+								<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Scoring goals analysis -->
+		<section class="pb-20">
+			<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 reveal">
+				<div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-sm">
+					<div class="p-6 sm:p-8">
+						<h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Scoring goals analysis</h2>
+						<p class="mt-3 text-slate-600 dark:text-slate-300">
+							Hover and filter the dashboard below to answer questions like:
+						</p>
+						<ol class="mt-4 space-y-2 text-slate-600 dark:text-slate-300 list-decimal list-outside ml-5">
+							<li>Who is the all-time leading scorer?</li>
+							<li>Which country has scored the most goals?</li>
+							<li>Which minute sees the highest number of goals?</li>
+							<li>Who is the leading scorer for each game part (first half, second half, etc.)?</li>
+							<li>Which country has scored the most goals in each game part?</li>
+							<li>Who is the leading scorer for each minute of the game?</li>
+						</ol>
+						<p class="mt-3 text-slate-600 dark:text-slate-300">
+							…plus many more cross-cuts of the data.
+						</p>
+					</div>
+
+					<div class="px-6 sm:px-8 pb-8">
+						<div class='tableauPlaceholder' id='viz1686811536441' style='position: relative'>
+							<noscript>
+								<a href='https://public.tableau.com/views/FootballAnalytics_16867521451820/ScoringGoalsDashboard' target="_blank" rel="noopener">
+									<img alt='Scoring Goals Dashboard' src='https://public.tableau.com/static/images/Fo/FootballAnalytics_16867521451820/ScoringGoalsDashboard/1_rss.png' style='border: none; max-width:100%;' />
+								</a>
+							</noscript>
+							<object class='tableauViz' style='display:none;'>
+								<param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+								<param name='embed_code_version' value='3' />
+								<param name='site_root' value='' />
+								<param name='name' value='FootballAnalytics_16867521451820&#47;ScoringGoalsDashboard' />
+								<param name='tabs' value='no' />
+								<param name='toolbar' value='yes' />
+								<param name='static_image' value='https://public.tableau.com/static/images/Fo/FootballAnalytics_16867521451820/ScoringGoalsDashboard/1.png' />
+								<param name='animate_transition' value='yes' />
+								<param name='display_static_image' value='yes' />
+								<param name='display_spinner' value='yes' />
+								<param name='display_overlay' value='yes' />
+								<param name='display_count' value='yes' />
+								<param name='language' value='en-US' />
+								<param name='filter' value='publish=yes' />
+							</object>
+						</div>
+						<script type='text/javascript'>
+							(function () {
+								var divElement = document.getElementById('viz1686811536441');
+								if (!divElement) return;
+								var vizElement = divElement.getElementsByTagName('object')[0];
+								if (!vizElement) return;
+								if (divElement.offsetWidth > 800) {
+									vizElement.style.width = '100%';
+									vizElement.style.height = (divElement.offsetWidth * 0.75) + 'px';
+								} else if (divElement.offsetWidth > 500) {
+									vizElement.style.width = '100%';
+									vizElement.style.height = (divElement.offsetWidth * 0.75) + 'px';
+								} else {
+									vizElement.style.width = '100%';
+									vizElement.style.height = '1477px';
+								}
+								var scriptElement = document.createElement('script');
+								scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+								vizElement.parentNode.insertBefore(scriptElement, vizElement);
+							})();
+						</script>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- CTA -->
+		<section class="pb-20">
+			<div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 reveal">
+				<div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center">
+					<h3 class="text-xl font-bold text-slate-900 dark:text-white">Want to see other work?</h3>
+					<p class="mt-2 text-slate-600 dark:text-slate-300">Check out the SQL snippets, or head back to the main portfolio.</p>
+					<div class="mt-5 flex flex-wrap justify-center gap-3">
+						<a href="sql.html" class="inline-flex items-center gap-2 rounded-lg bg-accent-600 hover:bg-accent-700 text-white font-semibold px-4 py-2 text-sm transition-colors">View SQL project</a>
+						<a href="../index.html" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold px-4 py-2 text-sm transition-colors">Back to home</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+	</main>
+
+	<footer class="border-t border-slate-200 dark:border-slate-800 py-10">
+		<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500 dark:text-slate-400">
+			<p>© <span id="year"></span> Erez Dafni.</p>
+			<a href="#" class="inline-flex items-center gap-1 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">
+				Back to top
+				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+			</a>
+		</div>
+	</footer>
+
+	<script src="../assets/js/main.js"></script>
+</body>
+</html>
