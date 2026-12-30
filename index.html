@@ -1,507 +1,119 @@
-<!doctype html>
-<html lang="en" class="scroll-smooth">
-<head>
-	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<meta name="description" content="Erez Dafni - Product / Data Analyst with a strong technical background in data and BI. Experimentation, KPI design, and AI-enabled product analytics." />
-	<meta name="author" content="Erez Dafni" />
-	<meta name="theme-color" content="#0f172a" />
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Erez Dafni, product analyst</title>
+<meta name="description" content="Product analyst with nine years in data. Built an AI agent that cut building a funnel from about two hours to five minutes. Two short cases, a live demo and a CV.">
+<link rel="canonical" href="https://edafni.github.io/portfolio/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://edafni.github.io/portfolio/">
+<meta property="og:title" content="Erez Dafni, product analyst"><meta property="og:description" content="Product analyst with nine years in data. Built an AI agent that cut building a funnel from about two hours to five minutes. Two short cases, a live demo and a CV.">
+<meta property="og:image" content="https://edafni.github.io/portfolio/assets/images/social.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Erez Dafni: I find out why the numbers moved, with Evie, the site guide">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#0e1116">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232747ff'/%3E%3Cpath d='M7 9h18M10 16h12M13 23h6' stroke='%23fff' stroke-width='3.500' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{--ink:#0e1116;--paper:#fff;--soft:#565d69;--line:#dfe2e8;--mist:#f3f4f7;--blue:#2747ff;--coral:#ff6a4d;--night2:#191e27;--nsoft:#aab2c0;--nline:#303745}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;color-scheme:light;background:var(--paper);color:var(--ink);font:400 17px/1.55 Geist,'Helvetica Neue',Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}.in{max-width:1280px;margin:auto}
+h1,h2,h3{font-weight:500;margin:0;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}h1{font-size:clamp(36px,4.1vw,58px)}h2{font-size:clamp(32px,4.2vw,52px);max-width:18ch}h3{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em;line-height:1.15}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+code,pre,.m{font-family:'Geist Mono',ui-monospace,Menlo,monospace}
+button,input,textarea{font:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}.night :focus-visible{outline-color:#fff}
+.night{background:var(--ink);color:#fff;color-scheme:dark}
+nav{display:flex;gap:4px 28px;align-items:center;max-width:1280px;margin:auto;padding:20px 0}nav b{font-weight:500;margin-right:auto;display:flex;gap:12px;align-items:center}nav img{width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:top}nav a{text-decoration:none;color:var(--nsoft);padding:8px 0}nav a:hover{color:#fff}
+.top{padding:0 max(5vw,18px) clamp(28px,4vw,56px)}
+.hero{max-width:1280px;margin:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:28px clamp(28px,4.5vw,72px);padding-top:clamp(12px,3vw,40px)}
+.intro p{color:var(--nsoft);margin-top:18px}
+.stage{grid-column:2;grid-row:1/3;display:flex;flex-direction:column}
+.stage h3{min-height:2.3em;display:flex;align-items:flex-end}
+canvas{display:block;width:100%;height:clamp(230px,38vh,410px);margin-top:14px}
+#lab{display:grid;gap:0;border-top:1px solid var(--nline);padding-top:12px;min-height:84px}#lab button{padding-right:8px;font-size:13px;line-height:1.35;color:var(--nsoft)}#lab b{display:block;color:#fff;font-weight:500;font-size:clamp(17px,2vw,24px);line-height:1.2;font-variant-numeric:tabular-nums}#lab .hot{color:var(--coral)}
+details{border-top:1px solid var(--nline);margin-top:14px}summary{padding:12px 0;cursor:pointer;font-weight:500}pre{margin:0 0 12px;padding:16px;background:var(--night2);font-size:13px;line-height:1.55;overflow-x:auto}.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:13px;white-space:nowrap}th,td{text-align:left;padding:7px 18px 7px 0;border-bottom:1px solid var(--nline);font-weight:400}th{color:var(--nsoft)}
+.fine{font-size:14px;color:var(--nsoft);margin-top:10px}
+.chat{display:flex;flex-direction:column;gap:14px;align-self:start}
+#log{height:clamp(150px,22vh,250px);overflow-y:auto;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain;padding-right:6px}#log p{flex:none;white-space:pre-line}#log p:first-child{margin-top:auto}#log .me{align-self:flex-end;background:var(--blue);padding:9px 15px;border-radius:16px 16px 4px 16px;max-width:85%}
+#chips{display:flex;flex-wrap:wrap;gap:8px}#chips button{background:none;color:#fff;border:1px solid #4a5364;border-radius:22px;padding:8px 16px;font-size:15px;line-height:1.3;text-align:left}#chips button:hover{border-color:#fff}
+form{display:flex;background:#fff;border-radius:26px;padding:5px}form textarea{flex:1;border:0;background:none;color:var(--ink);padding:9px 16px;font-size:16px;line-height:1.5;height:44px;resize:none;outline:0}form:focus-within{outline:2px solid var(--blue);outline-offset:3px}form button{background:var(--blue);color:#fff;border:0;border-radius:22px;padding:0 20px;font-weight:500}button:disabled{opacity:.5;cursor:default}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px clamp(28px,4.5vw,72px)}.two>div>p{color:var(--soft);margin-top:20px}
+#cat{display:flex;flex-wrap:wrap;gap:8px}#cat button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:8px 12px;font:400 14px 'Geist Mono',ui-monospace,monospace}#cat button:hover{border-color:var(--ink)}#cat button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-items:center}.btn{background:var(--ink);color:#fff;border:1px solid var(--ink);border-radius:24px;padding:10px 22px;font-weight:500;text-decoration:none}.btn.o{background:none;color:var(--ink)}
+.work{margin-top:clamp(32px,5vw,64px)}.work article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px clamp(28px,4.5vw,72px);padding:clamp(24px,3vw,40px) 0;border-top:1px solid var(--ink);align-items:center}.work p{margin:12px 0;color:var(--soft)}.work a{font-weight:500}.art{background:var(--mist);aspect-ratio:640/260;overflow:hidden}.art svg{display:block;width:100%;height:100%}.art text{font:500 15px 'Geist Mono',ui-monospace,monospace}
+.story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(28px,4vw,64px);margin-top:clamp(32px,5vw,64px)}.story div{border-top:1px solid var(--ink);padding-top:20px}.story p{margin-top:14px;color:var(--soft)}.story div:last-child{border-color:var(--blue);border-top-width:4px;padding-top:17px}.story div:last-child p{color:var(--ink)}
+.ai{margin-top:clamp(28px,4vw,56px)}.ai div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3.5fr) minmax(0,3.5fr);gap:10px clamp(24px,3vw,48px);padding:26px 0;border-top:1px solid var(--line)}.ai b{display:block;font-weight:500}.ai p{color:var(--soft)}.ai b{color:var(--ink)}
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,4fr);gap:6px 28px;padding:24px 0;border-top:1px solid var(--line)}.job span,.job p{color:var(--soft)}.job p{margin-top:8px}
+.end{background:var(--blue);color:#fff}.end .btn{background:#fff;color:var(--ink);border-color:#fff}.end .btn.o{background:none;color:#fff}.end :focus-visible{outline-color:#fff}
+.fun{overflow-x:auto}#fun{min-width:calc(var(--n,5)*64px)}
+nav .cv{color:#fff;border:1px solid #4a5364;border-radius:20px;padding:6px 16px}#lab.many b{font-size:15px}#lab.many button{font-size:12px;padding-right:3px;letter-spacing:-.02em}
+#pick .in{grid-template-rows:auto 1fr}.grid{grid-column:2;grid-row:1/3}.advice{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:end;align-self:start}.bub{background:var(--ink);color:#fff;border-radius:18px 18px 18px 4px;padding:16px 18px;min-height:176px;display:flex;flex-direction:column;justify-content:space-between}#pick .bub p{color:#fff;margin:0;font-size:16px;line-height:1.45;overflow-wrap:anywhere}#aacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}#aacts button{border:1px solid #4a5364;background:none;color:#fff;border-radius:22px;padding:7px 14px;font-size:15px;font-weight:500}#aacts button:first-child{background:#fff;color:var(--ink);border-color:#fff}.bub :focus-visible{outline-color:#8da0ff}#cat button:disabled{opacity:.45}h2:focus{outline:0}.job ul{margin:10px 0 0;padding-left:20px;color:var(--soft);max-width:66ch}.job li{margin:6px 0}.job div>p:first-child{margin-top:0}
+#lab button{background:none;border:0;text-align:left;padding:0 8px 0 0;min-height:0;align-self:start;color:var(--nsoft)}#lab button.hot{color:var(--coral)}
+#win{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font-size:14px;color:var(--nsoft)}#win[hidden]{display:none}#win span{margin-right:6px}#win button{background:none;border:1px solid var(--nline);color:#fff;border-radius:18px;padding:4px 13px;min-height:36px}#win button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+#key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--nsoft);margin-top:12px}#key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+#tip{position:fixed;z-index:9;max-width:min(320px,calc(100vw - 20px));background:#fff;color:var(--ink);border-radius:10px;padding:11px 14px;font-size:14px;line-height:1.45;box-shadow:0 8px 30px #0e111655,0 0 0 1px #0e111618;pointer-events:none;overflow-wrap:anywhere}#tip[hidden]{display:none}canvas{cursor:help}
+.more div:last-child{border-color:var(--ink)!important;border-top-width:1px!important;padding-top:20px!important}.more div:last-child p{color:var(--soft)!important}#ab .off{color:#c2330f}#ab{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(28px,4vw,64px);margin-top:clamp(32px,4vw,52px)}#ab h3{margin-bottom:14px}#ab p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:0 0 14px;font:400 14px 'Geist Mono',ui-monospace,monospace}#ab i{grid-column:1/3;height:26px;background:var(--mist);display:block}#ab i s{display:block;height:100%;background:#aab1c2}#ab .hit s{background:var(--coral)}#ab .hit b{color:#c2330f}#ab .good s{background:var(--blue)}
+.now{font-size:15px}.steps{margin-top:28px}.steps h3{font-size:19px;margin-top:22px}#mix .steps p{margin-top:6px;color:var(--soft)}.demo{background:#fff;padding:clamp(20px,3vw,40px);align-self:start;position:sticky;top:24px}.demo label{display:block;margin-top:22px}.demo b{font-weight:500}.demo input{width:100%;height:44px;accent-color:var(--blue);margin:4px 0 14px}#bars p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin:0 0 16px;color:var(--ink)}#bars i{grid-column:1/3;height:32px;background:var(--mist);display:block}#bars s{display:block;height:100%;background:#aab1c2;transition:width .15s}#bars p:last-child s{background:var(--coral)}#mix #why{min-height:4.6em;margin-top:6px;color:var(--ink)}
+@media(max-width:860px){.demo{position:static}#chips button:nth-child(n+2):not(:last-child){display:none}#log{height:178px!important}#d2{width:60px!important}}
+@media(max-width:860px){#ab{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hero,.two,.story,.work article,.ai div,.job{grid-template-columns:minmax(0,1fr)}.hero{grid-template-rows:none}.stage{grid-column:1;grid-row:auto}.stage h3{min-height:0}canvas{height:250px}nav{gap:4px 16px}nav b span{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-	<title>Erez Dafni - Product / Data Analyst</title>
+#agent{padding-top:clamp(48px,5vw,68px)}#agent .story{margin-top:36px}.time{margin-top:36px;display:grid;gap:14px}.time div{display:grid;grid-template-columns:140px minmax(0,1fr) 200px;gap:20px;align-items:center}.time i{display:block;height:44px;background:#c9cedb}.time b{font-weight:500;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em}.time .fast i{background:var(--blue)}.time .fast b{color:var(--blue)}.cap{font-size:14px;color:var(--soft);margin-top:14px}
+.meet{display:grid;grid-template-columns:138px minmax(0,1fr);gap:14px;align-items:end}.dot svg{display:block;width:100%;overflow:visible}.no .bob{animation:no .16s ease-in-out 5 alternate}@keyframes no{from{transform:translateX(-4px)}to{transform:translateX(4px)}}.fix{display:block;margin-top:10px;background:#fff;color:var(--ink);border:0;border-radius:22px;padding:7px 16px;font-size:15px;font-weight:500}#hint{font-weight:500}#hint.stop,#hint.warn{color:#c2330f}#hint.ok{color:var(--blue)}
+#log p:not(.me){background:var(--night2);padding:10px 15px;border-radius:16px 16px 16px 4px;align-self:flex-start}
+#chips .lead{background:#fff;color:var(--ink);border-color:#fff;font-weight:500}
+.bob{animation:bob 3.6s ease-in-out infinite}.lids{animation:blink 4.8s infinite;transform-box:fill-box;transform-origin:center}.arm{transform-box:fill-box;transform-origin:10% 95%}.wave .arm{animation:wave .5s ease-in-out 5 alternate}.eyes{transition:transform .18s ease-out}.think .bulb{animation:pulse .6s ease-in-out infinite alternate}.happy .bob{animation:hop .42s ease-out 2}
+@keyframes bob{50%{transform:translateY(-5px)}}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}@keyframes wave{from{transform:rotate(0)}to{transform:rotate(-38deg)}}@keyframes pulse{to{opacity:.25}}@keyframes hop{40%{transform:translateY(-16px)}}
+#guide{position:fixed;z-index:5;right:max(20px,env(safe-area-inset-right));bottom:18px;display:flex;align-items:flex-end;gap:12px;transition:transform .4s ease,opacity .3s;pointer-events:none}#guide.off{transform:translateY(130%);opacity:0;visibility:hidden}#guide>*{pointer-events:auto}
+#d2{width:112px;flex:none;padding:0;border:0;background:none}
+#say{width:300px;background:var(--ink);color:#fff;border-radius:18px 18px 4px 18px;padding:15px 17px;font-size:15px;line-height:1.45;box-shadow:0 10px 34px #0e111633}#say div{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}#say button{border:1px solid #4a5364;background:none;color:#fff;border-radius:22px;padding:7px 14px;font-weight:500}#say button:first-child{background:#fff;color:var(--ink);border-color:#fff}#say :focus-visible{outline-color:#8da0ff}.shut #say{display:none}
+@media(max-width:860px){.time div{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.time i{grid-row:2;grid-column:1/3;height:40px}.meet{grid-template-columns:104px minmax(0,1fr);gap:12px}#d2{width:78px}#log{height:172px}#contact{padding-bottom:210px}#say{width:min(270px,calc(100vw - 126px));padding:12px 14px}#guide{right:14px;bottom:12px;gap:8px}.chat{order:2}.stage{order:3}.grid{grid-column:1;grid-row:auto}#pick .in{grid-template-rows:none}.advice{grid-template-columns:78px minmax(0,1fr);gap:10px}.bub{min-height:212px;padding:14px}#fun{min-width:calc(var(--n,5)*66px)}nav b span{display:inline!important}nav a:nth-of-type(3),nav a:nth-of-type(5){display:none}nav{gap:4px 12px;font-size:15px}nav .cv{padding:6px 11px}nav img{display:none}}
+@media(prefers-reduced-motion:reduce){.bob,.lids,.arm,.bulb{animation:none!important}#guide{transition:none}}
+</style></head><body>
+<header class="night top" id="top">
+<nav><b><img src="assets/images/erez.jpg" alt=""><span>Erez Dafni</span></b><a href="#agent">Agent</a><a href="#mix">Cases</a><a href="#pick">Try it</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a class="cv" href="assets/cv/Erez-Dafni-CV-2026.pdf" aria-label="Download CV">CV</a></nav>
+<div class="hero">
+<div class="intro"><h1>I find out why the numbers moved</h1><p>I'm Erez Dafni, a product analyst with nine years in data. I built an AI agent that cut building a funnel from about two hours to five minutes, and I check what it gets right.</p><p class="now">Now: Product Analyst, Remitly. Tel Aviv.</p></div>
+<section class="stage" aria-label="What the agent built"><h3 id="find">Every dot is an event waiting for a question</h3><div id="win" role="group" aria-labelledby="wl" hidden></div><div class="fun" tabindex="0" aria-label="Funnel chart"><div id="fun"><canvas id="cv" role="img" aria-label="Dots arranged by the agent"></canvas><div id="lab"></div></div></div><div id="key"></div><details><summary>See the SQL and sample rows</summary><pre id="sql" tabindex="0"></pre><div class="scroll" id="tbl"></div></details><p class="fine">A re-creation on 6,000 simulated users of a fictional wallet app, with no company data. Hover over a column, or tap it, for an explanation.</p></section>
+<section class="chat" aria-label="Evie, the portfolio agent"><div class="meet"><div class="dot" id="d1"></div><div id="log" role="log" tabindex="0" aria-label="Conversation with Evie"></div></div><div id="chips"></div><form id="f"><textarea id="msg" rows="1" maxlength="6000" aria-label="Ask Evie" placeholder="Ask Evie anything"></textarea><button id="go">Ask</button></form></section>
+</div></header>
+<section class="band" id="agent"><div class="in"><h2>A funnel in five minutes instead of two hours</h2>
+<div class="time"><div><span>By hand</span><i style="width:100%" data-tip="Finding the right events, checking them and writing the query by hand took about 120 minutes."></i><b>About 2 hours</b></div><div class="fast"><span>With the agent</span><i style="width:4.2%" data-tip="The same job took up to 5 minutes, about 4% of the time before."></i><b>Up to 5 minutes</b></div></div>
+<p class="cap">Erez's estimate for one funnel when not all of its events were known in advance.</p>
+<div class="story more">
+<div><h3>The problem</h3><p>A funnel is only as good as its events. You have to find the right ones first, and one that sounds right but means something else makes the whole measurement wrong.</p></div>
+<div><h3>What I built</h3><p>An agent, made with Claude, that knows the product's events. Ask, and it returns a ready funnel, the SQL or a list of the events. Analysts used it most, and product managers used it to see a funnel at a given moment.</p></div>
+<div><h3>How we tested it</h3><p>We took users who had gone through a funnel and checked that its events fired, and that the agent had not missed any. It saved the team a lot of time and prevented many mistakes from using the wrong events.</p></div>
+</div></div></section>
 
-	<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230ea5e9'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif' font-weight='700' font-size='16' fill='white'%3EED%3C/text%3E%3C/svg%3E" />
 
-	<script>
-		// Apply persisted theme before paint to prevent flash
-		(function () {
-			try {
-				var stored = localStorage.getItem('theme');
-				var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-				if (stored === 'dark' || (!stored && prefersDark)) {
-					document.documentElement.classList.add('dark');
-				}
-			} catch (e) {}
-		})();
-	</script>
 
-	<script src="https://cdn.tailwindcss.com"></script>
-	<script>
-		tailwind.config = {
-			darkMode: 'class',
-			theme: {
-				extend: {
-					fontFamily: {
-						sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
-					},
-					colors: {
-						accent: {
-							50:  '#f0f9ff',
-							100: '#e0f2fe',
-							200: '#bae6fd',
-							300: '#7dd3fc',
-							400: '#38bdf8',
-							500: '#0ea5e9',
-							600: '#0284c7',
-							700: '#0369a1',
-							800: '#075985',
-							900: '#0c4a6e',
-						},
-					},
-				},
-			},
-		};
-	</script>
-
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-	<link rel="stylesheet" href="assets/css/styles.css" />
-</head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 font-sans antialiased">
-
-	<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-accent-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-md">Skip to content</a>
-
-	<!-- Navigation -->
-	<header class="fixed top-0 inset-x-0 z-40 backdrop-blur bg-white/70 dark:bg-slate-950/70 border-b border-slate-200/60 dark:border-slate-800/60">
-		<nav class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-			<a href="#top" class="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
-				<span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-accent-500 text-white text-sm">ED</span>
-				<span class="hidden sm:inline">Erez Dafni</span>
-			</a>
-
-			<ul class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
-				<li><a class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors" href="#about">About</a></li>
-				<li><a class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors" href="#experience">Experience</a></li>
-				<li><a class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors" href="#skills">Skills</a></li>
-				<li><a class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors" href="#projects">Projects</a></li>
-				<li><a class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors" href="#education">Education</a></li>
-				<li><a class="hover:text-accent-600 dark:hover:text-accent-400 transition-colors" href="#contact">Contact</a></li>
-			</ul>
-
-			<div class="flex items-center gap-2">
-				<button id="themeToggle" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-					<svg class="hidden dark:block w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-					<svg class="block dark:hidden w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-				</button>
-
-				<button id="mobileNavToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileNav" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-					<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-				</button>
-			</div>
-		</nav>
-
-		<div id="mobileNav" class="md:hidden hidden border-t border-slate-200/60 dark:border-slate-800/60 bg-white/95 dark:bg-slate-950/95">
-			<ul class="px-4 py-3 space-y-1 text-sm font-medium text-slate-700 dark:text-slate-200">
-				<li><a class="block px-3 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800" href="#about">About</a></li>
-				<li><a class="block px-3 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800" href="#experience">Experience</a></li>
-				<li><a class="block px-3 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800" href="#skills">Skills</a></li>
-				<li><a class="block px-3 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800" href="#projects">Projects</a></li>
-				<li><a class="block px-3 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800" href="#education">Education</a></li>
-				<li><a class="block px-3 py-2 rounded-md hover:bg-slate-100 dark:hover:bg-slate-800" href="#contact">Contact</a></li>
-			</ul>
-		</div>
-	</header>
-
-	<main id="main">
-
-		<!-- Hero -->
-		<section id="top" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden">
-			<div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
-				<div class="absolute -top-32 -right-24 h-96 w-96 rounded-full bg-accent-200/50 dark:bg-accent-900/30 blur-3xl"></div>
-				<div class="absolute top-40 -left-24 h-96 w-96 rounded-full bg-indigo-200/40 dark:bg-indigo-900/20 blur-3xl"></div>
-			</div>
-
-			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 grid md:grid-cols-5 gap-10 items-center">
-				<div class="md:col-span-3 reveal">
-					<span class="inline-flex items-center gap-2 rounded-full border border-accent-200 dark:border-accent-800 bg-accent-50 dark:bg-accent-900/30 px-3 py-1 text-xs font-semibold text-accent-700 dark:text-accent-300">
-						<span class="h-1.5 w-1.5 rounded-full bg-accent-500 animate-pulse"></span>
-						Open to new opportunities
-					</span>
-
-					<h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-						Hi, I'm Erez -
-						<span class="block text-accent-600 dark:text-accent-400">Product / Data Analyst.</span>
-					</h1>
-
-					<p class="mt-6 text-lg text-slate-600 dark:text-slate-300 max-w-2xl">
-						I help product and engineering teams turn complex data into clear, actionable insights.
-						Strong technical background in SQL, BI, and AI-enabled product analytics - with hands-on experience
-						across B2C, B2B, and platform products.
-					</p>
-
-					<div class="mt-8 flex flex-wrap items-center gap-3">
-						<a href="assets/cv/Erez-Dafni-CV-2026.pdf" download class="inline-flex items-center gap-2 rounded-lg bg-accent-600 hover:bg-accent-700 text-white font-semibold px-5 py-3 shadow-sm transition-colors">
-							<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-							Download CV
-						</a>
-						<a href="#contact" class="inline-flex items-center gap-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 font-semibold px-5 py-3 transition-colors">
-							Get in touch
-						</a>
-
-						<div class="flex items-center gap-1 ml-1">
-							<a href="https://www.linkedin.com/in/erezdafni/" target="_blank" rel="noopener" aria-label="LinkedIn" class="inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-600 dark:text-slate-300 hover:text-accent-600 dark:hover:text-accent-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-								<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-							</a>
-							<a href="https://github.com/edafni" target="_blank" rel="noopener" aria-label="GitHub" class="inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-600 dark:text-slate-300 hover:text-accent-600 dark:hover:text-accent-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-								<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56 4.56-1.52 7.85-5.83 7.85-10.91C23.5 5.73 18.27.5 12 .5z"/></svg>
-							</a>
-							<a href="mailto:erezdafni@gmail.com" aria-label="Email" class="inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-600 dark:text-slate-300 hover:text-accent-600 dark:hover:text-accent-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-								<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-							</a>
-						</div>
-					</div>
-
-					<dl class="mt-10 grid grid-cols-3 gap-4 max-w-md">
-						<div>
-							<dt class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Experience</dt>
-							<dd class="mt-1 text-2xl font-bold text-slate-900 dark:text-white">11+ yrs</dd>
-						</div>
-						<div>
-							<dt class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Current</dt>
-							<dd class="mt-1 text-2xl font-bold text-slate-900 dark:text-white">Remitly</dd>
-						</div>
-						<div>
-							<dt class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Based in</dt>
-							<dd class="mt-1 text-2xl font-bold text-slate-900 dark:text-white">Tel Aviv</dd>
-						</div>
-					</dl>
-				</div>
-
-				<div class="md:col-span-2 reveal">
-					<div class="hero-photo group relative mx-auto w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80">
-						<div aria-hidden="true" class="hero-photo-glow absolute inset-0 rounded-full bg-gradient-to-br from-accent-400 to-indigo-500 blur-2xl"></div>
-						<div class="hero-photo-img relative w-full h-full rounded-full overflow-hidden ring-4 ring-white dark:ring-slate-900 shadow-xl bg-slate-200 dark:bg-slate-800">
-							<img src="assets/images/erez.png" alt="Portrait of Erez Dafni" class="w-full h-full object-cover object-top" loading="eager" />
-						</div>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<!-- About -->
-		<section id="about" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
-			<div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 reveal">
-				<p class="text-sm font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">About</p>
-				<h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">A data-driven Product Analyst, AI-native by practice.</h2>
-				<div class="mt-6 space-y-4 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
-					<p>
-						I'm a Product Analyst with a strong technical background in data and BI, working in
-						AI-enabled product environments. I partner closely with product and engineering teams to
-						define the metrics, build the analytics foundations, and run the experiments that guide
-						product decisions.
-					</p>
-					<p>
-						I learn fast, adapt quickly to new domains, and enjoy turning complex data into clear,
-						actionable insights. My experience spans B2C, B2B, and platform products - from a
-						consumer digital wallet at <span class="font-semibold text-slate-900 dark:text-white">Remitly</span>
-						to enterprise dashboards at <span class="font-semibold text-slate-900 dark:text-white">Mobideo</span>
-						and finance automation at <span class="font-semibold text-slate-900 dark:text-white">Pelephone</span>.
-					</p>
-				</div>
-			</div>
-		</section>
-
-		<!-- Experience -->
-		<section id="experience" class="py-20">
-			<div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-				<div class="reveal">
-					<p class="text-sm font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">Experience</p>
-					<h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">11+ years across analytics, BI, and automation</h2>
-					<p class="mt-4 text-slate-600 dark:text-slate-300 max-w-2xl">A focused journey from support and automation engineering into BI development, and now product analytics in an AI-native team.</p>
-				</div>
-
-				<ol class="mt-12 relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 space-y-12">
-
-					<!-- Remitly -->
-					<li class="reveal pl-8 relative">
-						<span class="absolute -left-[11px] top-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-accent-500 ring-4 ring-white dark:ring-slate-950"></span>
-						<div class="flex flex-wrap items-baseline justify-between gap-2">
-							<h3 class="text-xl font-semibold text-slate-900 dark:text-white">Product Analyst - Remitly <span class="text-slate-500 dark:text-slate-400 font-normal">(formerly Rewire)</span></h3>
-							<span class="text-sm font-medium text-accent-700 dark:text-accent-300">Jan 2024 – Present</span>
-						</div>
-
-						<div class="mt-5 grid md:grid-cols-2 gap-5">
-							<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
-								<h4 class="text-sm font-semibold text-accent-700 dark:text-accent-300 uppercase tracking-wider">Digital Wallet - Money In/Out</h4>
-								<ul class="mt-3 space-y-2 text-slate-600 dark:text-slate-300 text-sm leading-relaxed list-disc list-outside ml-4">
-									<li>Led analytics for the launch of Remitly's new digital wallet, enabling peer-to-peer and shared payments.</li>
-									<li>Defined the end-to-end analytics strategy: event taxonomy, tracking architecture (silver layer), and success metrics.</li>
-									<li>Partnered with PMs and engineers to translate business needs into experimentation frameworks and KPIs, leveraging AI-assisted analysis to accelerate product decisions.</li>
-									<li>Designed and analyzed experiments combining statistical methods with AI-assisted exploratory analysis to identify drivers of conversion and engagement.</li>
-									<li>Used LLM tools (e.g. ChatGPT) to speed up SQL development, hypothesis generation, experiment readouts, and stakeholder docs.</li>
-								</ul>
-							</div>
-							<div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm">
-								<h4 class="text-sm font-semibold text-accent-700 dark:text-accent-300 uppercase tracking-wider">Platform Analytics - Banking & Infra</h4>
-								<ul class="mt-3 space-y-2 text-slate-600 dark:text-slate-300 text-sm leading-relaxed list-disc list-outside ml-4">
-									<li>Took ownership of analytics for the banking and infrastructure platform - accurate tracking, data modeling, and observability across complex backend systems.</li>
-									<li>Developed a holistic tracking framework unifying data between product layers (wallet, payments, compliance) for a consistent product understanding.</li>
-									<li>Drove strategic discussions on event instrumentation and data design, strengthening the foundation for automation and advanced analytics.</li>
-									<li>Worked cross-functionally with Data Engineers and PMs to ensure analytics assets were reliable, AI-ready, and trusted for decision-making.</li>
-									<li>Used Cursor and Augment daily inside IntelliJ/DataGrip to explore pipelines, understand schemas, and optimize complex SQL - accelerating root-cause analysis and dev velocity.</li>
-								</ul>
-							</div>
-						</div>
-					</li>
-
-					<!-- Mobideo -->
-					<li class="reveal pl-8 relative">
-						<span class="absolute -left-[11px] top-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
-						<div class="flex flex-wrap items-baseline justify-between gap-2">
-							<h3 class="text-xl font-semibold text-slate-900 dark:text-white">BI Developer & Data Analyst - Mobideo</h3>
-							<span class="text-sm font-medium text-slate-500 dark:text-slate-400">2020 – 2023</span>
-						</div>
-						<ul class="mt-4 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed list-disc list-outside ml-5">
-							<li>Owned analytics delivery for enterprise customers - designed and maintained dashboards tracking product usage, operational performance, and customer adoption.</li>
-							<li>Wrote complex SQL to extract, transform, and validate data from the data warehouse.</li>
-							<li>Turned business needs into analytical KPIs and reports, improving visibility into system usage and adoption.</li>
-							<li>Worked with Product and Engineering to analyze platform behavior and identify data-driven improvements.</li>
-							<li>Built data validation and reconciliation processes to ensure accuracy and trust in analytics outputs.</li>
-							<li>Supported enterprise customers during onboarding and post-launch by defining analytics setups, usage metrics, and reporting best practices.</li>
-						</ul>
-					</li>
-
-					<!-- Pelephone -->
-					<li class="reveal pl-8 relative">
-						<span class="absolute -left-[11px] top-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-white dark:ring-slate-950"></span>
-						<div class="flex flex-wrap items-baseline justify-between gap-2">
-							<h3 class="text-xl font-semibold text-slate-900 dark:text-white">Automation Engineer & Operations Analyst - Pelephone <span class="text-slate-500 dark:text-slate-400 font-normal">(Finance dept.)</span></h3>
-							<span class="text-sm font-medium text-slate-500 dark:text-slate-400">2016 – 2020</span>
-						</div>
-						<ul class="mt-4 space-y-2 text-slate-600 dark:text-slate-300 leading-relaxed list-disc list-outside ml-5">
-							<li>Built data automation pipelines (Python, Shell, PL/SQL) to optimize financial processes and operational analytics.</li>
-							<li>Developed monitoring and control mechanisms to improve data quality, reliability, and process efficiency across finance workflows.</li>
-							<li>Translated business requirements from finance and operations stakeholders into scalable, reliable data flows.</li>
-						</ul>
-					</li>
-
-					<!-- Hot Mobile -->
-					<li class="reveal pl-8 relative">
-						<span class="absolute -left-[11px] top-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-300 dark:bg-slate-700 ring-4 ring-white dark:ring-slate-950"></span>
-						<div class="flex flex-wrap items-baseline justify-between gap-2">
-							<h3 class="text-lg font-semibold text-slate-900 dark:text-white">Support and Automation Engineer - Hot Mobile</h3>
-							<span class="text-sm font-medium text-slate-500 dark:text-slate-400">2013 – 2016</span>
-						</div>
-					</li>
-
-					<!-- Comverse -->
-					<li class="reveal pl-8 relative">
-						<span class="absolute -left-[11px] top-1 inline-flex items-center justify-center w-5 h-5 rounded-full bg-slate-300 dark:bg-slate-700 ring-4 ring-white dark:ring-slate-950"></span>
-						<div class="flex flex-wrap items-baseline justify-between gap-2">
-							<h3 class="text-lg font-semibold text-slate-900 dark:text-white">3rd Tier Support Specialist - Comverse Israel <span class="text-slate-500 dark:text-slate-400 font-normal">(Hot Mobile Project)</span></h3>
-							<span class="text-sm font-medium text-slate-500 dark:text-slate-400">2012 – 2013</span>
-						</div>
-					</li>
-
-				</ol>
-			</div>
-		</section>
-
-		<!-- Skills -->
-		<section id="skills" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
-			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-				<div class="reveal">
-					<p class="text-sm font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">Skills</p>
-					<h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Tools and techniques I work with</h2>
-				</div>
-
-				<div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-
-					<div class="reveal rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6">
-						<div class="flex items-center gap-3">
-							<span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300">
-								<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
-							</span>
-							<h3 class="font-semibold text-slate-900 dark:text-white">Analytics & Data</h3>
-						</div>
-						<ul class="mt-4 flex flex-wrap gap-2">
-							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">SQL</li>
-							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Python</li>
-							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Product Analytics</li>
-							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Experimentation</li>
-							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">A/B Testing</li>
-							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Data Modeling</li>
-							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">KPI & Metrics Design</li>
-						</ul>
-					</div>
-
-					<div class="reveal rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6">
-						<div class="flex items-center gap-3">
-							<span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300">
-								<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-							</span>
-							<h3 class="font-semibold text-slate-900 dark:text-white">Tools</h3>
-						</div>
-						<ul class="mt-4 flex flex-wrap gap-2">
-							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Amplitude</li>
-							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Mode Analytics</li>
-							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Looker</li>
-							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Tableau</li>
-							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">DataGrip</li>
-							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">IntelliJ IDEA</li>
-						</ul>
-					</div>
-
-					<div class="reveal rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6">
-						<div class="flex items-center gap-3">
-							<span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300">
-								<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l1.9 4.6L19 8l-3.7 3.2L16.4 17 12 14.3 7.6 17l1.1-5.8L5 8l5.1-1.4L12 2z"/></svg>
-							</span>
-							<h3 class="font-semibold text-slate-900 dark:text-white">AI Tools</h3>
-						</div>
-						<ul class="mt-4 flex flex-wrap gap-2">
-							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">ChatGPT</li>
-							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Custom GPTs</li>
-							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Gemini</li>
-							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Augment</li>
-							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Cursor</li>
-						</ul>
-					</div>
-
-					<div class="reveal rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6">
-						<div class="flex items-center gap-3">
-							<span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300">
-								<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-							</span>
-							<h3 class="font-semibold text-slate-900 dark:text-white">Languages</h3>
-						</div>
-						<ul class="mt-4 flex flex-wrap gap-2">
-							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">English - Fluent</li>
-							<li class="rounded-md bg-white dark:bg-slate-800 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 ring-1 ring-slate-200 dark:ring-slate-700">Hebrew - Native</li>
-						</ul>
-					</div>
-
-				</div>
-			</div>
-		</section>
-
-		<!-- Projects -->
-		<section id="projects" class="py-20">
-			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-				<div class="reveal flex items-end justify-between flex-wrap gap-4">
-					<div>
-						<p class="text-sm font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">Projects</p>
-						<h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Earlier technical work</h2>
-						<p class="mt-3 text-slate-600 dark:text-slate-300 max-w-2xl">A snapshot of past hands-on BI and SQL work - kept here as proof of the technical foundation behind today's product analytics work.</p>
-					</div>
-				</div>
-
-				<div class="mt-10 grid md:grid-cols-2 gap-6">
-					<a href="projects/sql.html" class="reveal group block rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all">
-						<div class="aspect-[16/9] bg-slate-100 dark:bg-slate-800 overflow-hidden">
-							<img src="assets/images/FindValue.jpg" alt="Screenshot of a SQL query for searching values across a database" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-						</div>
-						<div class="p-6">
-							<div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent-700 dark:text-accent-300">
-								<span>SQL</span><span class="text-slate-300 dark:text-slate-600">•</span><span>BI</span>
-							</div>
-							<h3 class="mt-2 text-xl font-semibold text-slate-900 dark:text-white group-hover:text-accent-600 dark:group-hover:text-accent-400 transition-colors">SQL Snippets & Patterns</h3>
-							<p class="mt-2 text-slate-600 dark:text-slate-300">A curated collection of practical SQL Server queries - finding values across a DB, surfacing job metadata, mapping foreign-key relationships, table sizing, and more.</p>
-							<span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent-700 dark:text-accent-300">
-								View project
-								<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-							</span>
-						</div>
-					</a>
-
-					<a href="projects/tableau.html" class="reveal group block rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden hover:shadow-lg hover:-translate-y-0.5 transition-all">
-						<div class="aspect-[16/9] bg-slate-100 dark:bg-slate-800 overflow-hidden">
-							<img src="assets/images/tableau3.png" alt="Tableau dashboard preview analyzing international football match data" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-						</div>
-						<div class="p-6">
-							<div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent-700 dark:text-accent-300">
-								<span>Tableau</span><span class="text-slate-300 dark:text-slate-600">•</span><span>Dashboards</span>
-							</div>
-							<h3 class="mt-2 text-xl font-semibold text-slate-900 dark:text-white group-hover:text-accent-600 dark:group-hover:text-accent-400 transition-colors">Tableau Football Analytics</h3>
-							<p class="mt-2 text-slate-600 dark:text-slate-300">Interactive dashboards built from 44k+ international football matches (1872–2023), exploring scoring leaders, country performance, and per-minute goal patterns.</p>
-							<span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent-700 dark:text-accent-300">
-								View project
-								<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-							</span>
-						</div>
-					</a>
-				</div>
-			</div>
-		</section>
-
-		<!-- Education -->
-		<section id="education" class="py-20 bg-white dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
-			<div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 reveal">
-				<p class="text-sm font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">Education</p>
-				<h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Education</h2>
-
-				<div class="mt-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 p-6 flex items-start gap-5">
-					<span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300 shrink-0">
-						<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-					</span>
-					<div>
-						<h3 class="text-lg font-semibold text-slate-900 dark:text-white">B.Sc. Industrial Engineering and Management</h3>
-						<p class="mt-1 text-slate-600 dark:text-slate-300">The Open University</p>
-					</div>
-				</div>
-			</div>
-		</section>
-
-		<!-- Contact -->
-		<section id="contact" class="py-20">
-			<div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-				<div class="reveal text-center">
-					<p class="text-sm font-semibold uppercase tracking-wider text-accent-600 dark:text-accent-400">Contact</p>
-					<h2 class="mt-2 text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">Let's talk.</h2>
-					<p class="mt-4 text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
-						Open to product analyst roles, contract work, and interesting conversations on AI-enabled product analytics.
-					</p>
-				</div>
-
-				<div class="reveal mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-					<a href="mailto:erezdafni@gmail.com" class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-accent-400 dark:hover:border-accent-500 transition-colors">
-						<span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300">
-							<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-						</span>
-						<h3 class="mt-3 text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Email</h3>
-						<p class="mt-1 text-slate-900 dark:text-white font-medium break-all group-hover:text-accent-600 dark:group-hover:text-accent-400">erezdafni@gmail.com</p>
-					</a>
-
-					<a href="tel:+972524774567" class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-accent-400 dark:hover:border-accent-500 transition-colors">
-						<span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300">
-							<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-						</span>
-						<h3 class="mt-3 text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Phone</h3>
-						<p class="mt-1 text-slate-900 dark:text-white font-medium group-hover:text-accent-600 dark:group-hover:text-accent-400">+972-52-477-4567</p>
-					</a>
-
-					<a href="https://www.linkedin.com/in/erezdafni/" target="_blank" rel="noopener" class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-accent-400 dark:hover:border-accent-500 transition-colors">
-						<span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300">
-							<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-						</span>
-						<h3 class="mt-3 text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">LinkedIn</h3>
-						<p class="mt-1 text-slate-900 dark:text-white font-medium group-hover:text-accent-600 dark:group-hover:text-accent-400">/in/erezdafni</p>
-					</a>
-
-					<a href="https://github.com/edafni" target="_blank" rel="noopener" class="group rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 hover:border-accent-400 dark:hover:border-accent-500 transition-colors">
-						<span class="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-accent-100 text-accent-700 dark:bg-accent-900/40 dark:text-accent-300">
-							<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.87-1.54-3.87-1.54-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.07.78 2.15 0 1.55-.01 2.8-.01 3.18 0 .31.21.68.8.56 4.56-1.52 7.85-5.83 7.85-10.91C23.5 5.73 18.27.5 12 .5z"/></svg>
-						</span>
-						<h3 class="mt-3 text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">GitHub</h3>
-						<p class="mt-1 text-slate-900 dark:text-white font-medium group-hover:text-accent-600 dark:group-hover:text-accent-400">@edafni</p>
-					</a>
-				</div>
-			</div>
-		</section>
-
-	</main>
-
-	<footer class="border-t border-slate-200 dark:border-slate-800 py-10">
-		<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-slate-500 dark:text-slate-400">
-			<p>© <span id="year"></span> Erez Dafni. Built with care in Tel Aviv.</p>
-			<a href="#top" class="inline-flex items-center gap-1 hover:text-accent-600 dark:hover:text-accent-400 transition-colors">
-				Back to top
-				<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
-			</a>
-		</div>
-	</footer>
-
-	<script src="assets/js/main.js"></script>
-</body>
-</html>
+<section class="band" id="mix" style="background:var(--mist)"><div class="in two"><div><h2>Same funnel, different users</h2><div class="steps">
+<h3>The question</h3><p>The last step of a deposit funnel was falling. The obvious move was to fix the step.</p>
+<h3>What I found</h3><p>I split users by experience first. Experienced users were stable. New users completed far less, but they were stable too. What had changed was the mix: a wave of new users had arrived. The flow was not broken.</p>
+<h3>Testing the explanation</h3><p>My hypothesis was that new users were exploring, not getting stuck. They opened several flows within a day or two of onboarding and left each one quickly. The send-money flow showed the same pattern.</p>
+<h3>What we changed</h3><p>After wallet creation, we asked a short question about the user's goal, then guided them to the matching flow. We tested it in a four-week A/B test.</p>
+<h3>The result</h3><p>The test pointed to more first deposits among new users. We now monitor the KPI by segment, so a change in the mix no longer looks like a broken step.</p></div></div>
+<div class="demo"><h3>Move the mix and watch the total</h3><label for="share">New users in the funnel: <b id="sh"></b></label><input type="range" id="share" min="10" max="80" step="5" value="20"><div id="bars"></div><p id="why" role="status"></p><p class="cap">An illustration with invented numbers. These are not company figures.</p></div></div></section>
+<section class="band" id="case"><div class="in"><h2>The drop that wasn't there</h2><div class="story">
+<div><h3>The question</h3><p>A funnel showed a big drop at one step. Before treating it as a product problem, we checked the data.</p></div>
+<div><h3>What we found</h3><p>The event had stopped firing from one specific app version. A new release had shipped it under a different name, so people were still completing the step, but the funnel could not see them.</p></div>
+<div><h3>What changed</h3><p>We set up monitoring that shows when each event was last seen. We also added filters to the funnel for app version and for time: daily, weekly or monthly.</p></div>
+</div><div id="ab"></div><p class="cap">An illustration on simulated data, with made-up versions and event names. Hover over a bar, or tap it, for an explanation.</p></div></section>
+<section class="band" id="pick" style="background:var(--mist)"><div class="in two"><div><h2>Pick events, and Evie checks your thinking</h2><p>Choose events in the order you expect people to take them. Evie knows when each one fires and what has to happen first, so she will tell you if the funnel makes no sense, and how to fix it.</p></div><div class="advice"><div class="dot" id="d3"></div><div class="bub"><p id="aline" role="status"></p><div id="aacts"></div></div></div><div class="grid"><div id="cat"></div><div class="act"><button class="btn" id="bf">Build funnel</button><button class="btn o" id="bs">Build data source</button><span id="hint"></span></div></div></div></section>
+<section class="band" id="ai"><div class="in"><h2>AI does the legwork, I own the answer</h2><div class="ai">
+<div><h3>Finding the right events</h3><p><b>What AI does</b>The agent finds the events and drafts the funnel or data source.</p><p><b>What I check</b>That every action logs exactly one event, so a user who makes two transfers shows two. That it still fires in the latest app version. That daily counts match the backend. And whether the question is about users or events.</p></div>
+<div><h3>Understanding a pipeline</h3><p><b>What AI does</b>Cursor and Augment trace tables and schemas across unfamiliar code.</p><p><b>What I check</b>Row counts at each step, and a few known users traced from source to dashboard.</p></div>
+<div><h3>Writing up experiments</h3><p><b>What AI does</b>ChatGPT and Claude draft hypotheses and readouts.</p><p><b>What I check</b>That the groups split as planned, the guardrail metrics held, and the confidence interval supports the call.</p></div>
+</div></div></section>
+<section class="band" id="experience" style="background:var(--mist)"><div class="in"><h2 style="margin-bottom:clamp(28px,4vw,56px)">Experience</h2>
+<div class="job"><span>2024 to now</span><div><h3>Product Analyst, Remitly (formerly Rewire)</h3><ul><li>Set the analytics strategy for a digital wallet: event taxonomy, tracking architecture and success metrics.</li><li>Built one tracking framework across wallet, payments and compliance, so teams see a single user journey.</li><li>Measure onboarding, activation, retention and LTV, and design and analyze the experiments behind product decisions.</li></ul></div></div>
+<div class="job"><span>2020 to 2024</span><div><h3>BI Developer and Data Analyst, Mobideo</h3><p>Usage and performance dashboards for enterprise customers, with the SQL and data validation behind them.</p></div></div>
+<div class="job"><span>2016 to 2020</span><div><h3>Automation Engineer and Operations Analyst, Pelephone</h3><p>Python, Shell and PL/SQL pipelines for the finance department.</p></div></div>
+<div class="job"><span>2012 to 2016</span><div><h3>Support and automation roles, Hot Mobile and Comverse</h3></div></div>
+<div class="job"><span>Skills</span><div><p>SQL, Python, product analytics, A/B testing, event tracking design, data modeling. Amplitude, GA4, Mode Analytics, Looker, Tableau, Power BI, Excel. AI agent building, Claude, ChatGPT, Custom GPTs, Gemini, Cursor, Augment.</p></div></div>
+<div class="job"><span>Education</span><div><p>B.Sc. Industrial Engineering and Management, The Open University. Fluent in English and Hebrew.</p></div></div>
+</div></section>
+<footer class="band end" id="contact"><div class="in"><h2>Let's talk</h2><p style="margin-top:18px">erezdafni@gmail.com</p><div class="act"><a class="btn" href="mailto:erezdafni@gmail.com">Email me</a><a class="btn o" href="assets/cv/Erez-Dafni-CV-2026.pdf">Download CV</a><a class="btn o" href="https://www.linkedin.com/in/erezdafni/">LinkedIn</a><a class="btn o" href="https://github.com/edafni">GitHub</a></div></div></footer>
+<div id="tip" role="tooltip" hidden></div>
+<aside id="guide" class="off" aria-label="Evie, your guide"><div id="say"><span id="line"></span><div id="acts"></div></div><button type="button" id="d2" class="dot" aria-label="Show or hide Evie's tip"></button></aside>
+<script src="assets/js/app.js?v=1"></script></body></html>
