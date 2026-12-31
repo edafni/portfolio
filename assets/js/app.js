@@ -235,7 +235,7 @@ const CHIPS=[
  ['What has Erez built with AI?',()=>'Erez used Claude to build an agent that holds the product events and assembles the funnel or data source you ask for. A funnel that took about two hours now takes up to five minutes, with far fewer mistakes from using the wrong events. In daily work Erez also uses Cursor, Augment, ChatGPT and Claude for pipelines, SQL and experiment readouts.']
 ];
 const FACTS=`Erez Dafni, product analyst, Tel Aviv. Contact: erezdafni@gmail.com, linkedin.com/in/erezdafni.
-Remitly (formerly Rewire), Product Analyst, Jan 2024 to present: digital wallet and banking platform analytics; event taxonomy, tracking architecture (silver layer), success metrics; Amplitude funnels and BI dashboards; cohort retention and LTV; A/B test design and analysis; unified tracking framework across wallet, payments, compliance.
+Remitly (formerly Rewire), Product Analyst, Jan 2024 to present: built analytics from scratch for a new digital wallet, plus banking platform analytics; event taxonomy, tracking architecture (silver layer), success metrics; Amplitude funnels and BI dashboards; cohort retention and LTV; A/B test design and analysis; unified tracking framework across wallet, payments, compliance.
 Mobideo, BI Developer and Data Analyst, 2020 to 2024: dashboards for enterprise customers, complex SQL, KPIs, data validation.
 Pelephone finance, Automation Engineer and Operations Analyst, 2016 to 2020: Python, Shell, PL/SQL pipelines. Hot Mobile 2013 to 2016, Comverse 2012 to 2013: support and automation.
 Skills: SQL, Python, product analytics, experimentation, data modeling, Amplitude, GA4, Mode Analytics, Looker, Tableau, Snowflake, Power BI, Excel. AI: agent building, Claude, ChatGPT, Custom GPTs, Gemini, Cursor, Augment.
